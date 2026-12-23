@@ -46,7 +46,17 @@ describe('试用页配置', () => {
       '/trial/video-inspection',
       '/trial/system-integration',
     ])
-    expect(trialScenes.every((scene) => scene.features.length >= 3)).toBe(true)
+    expect(trialScenes.every((scene) => scene.features.length === 3)).toBe(true)
+    expect(
+      trialScenes.every((scene) =>
+        scene.features.every((feature) => feature.title.trim() && feature.description.trim()),
+      ),
+    ).toBe(true)
+    expect(
+      trialScenes.every(
+        (scene) => scene.media.kind === 'image' && Boolean(scene.media.objectPosition),
+      ),
+    ).toBe(true)
   })
 
   it('保留可选的联系方式判断逻辑', () => {

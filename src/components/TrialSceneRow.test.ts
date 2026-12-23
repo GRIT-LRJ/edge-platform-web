@@ -28,7 +28,12 @@ describe('试用场景图文行', () => {
       slug: 'equipment-monitoring',
       title: '设备运行监控',
       description: '展示设备状态与运行参数。',
-      features: ['展示设备状态与运行参数。'],
+      features: [
+        {
+          title: '状态集中呈现',
+          description: '展示设备状态与运行参数。',
+        },
+      ],
       media: {
         kind: 'image',
         src: '/images/trial/equipment-monitoring.webp',
